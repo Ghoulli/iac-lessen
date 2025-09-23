@@ -1,0 +1,27 @@
+---
+- name: Install and start Chrony
+  hosts: app
+  become: true
+
+  tasks:
+    - name: Install Chrony
+      ansible.builtin.package:
+        name: chrony
+        state: present
+        update_cache: true
+
+    - name: Ensure Chrony is started and enabled on boot
+      ansible.builtin.service:
+        name: chrony
+        state: started
+        enabled: true
+
+- name: Install and start curl
+  hosts: db
+  become: true
+
+  tasks:
+    - name: Install curl
+      ansible.builtin.package:
+        name: curl
+        state: present

@@ -1,0 +1,18 @@
+---
+- name: Install and start Apache
+  hosts: app
+  become: true
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.package:
+        name: apache2
+        state: present
+        update_cache: true
+
+    - name: Ensure Apache is started and enabled on boot
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+        

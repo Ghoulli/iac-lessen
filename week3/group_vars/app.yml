@@ -1,0 +1,6 @@
+packages:
+  - git
+  - unzip
+  - htop
+  - tree
+  - vim

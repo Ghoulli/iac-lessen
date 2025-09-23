@@ -1,0 +1,5 @@
+packages:
+  - postgresql-client
+  - mariadb-client
+  - sqlite3
+  - jq

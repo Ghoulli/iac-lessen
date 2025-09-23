@@ -1,0 +1,40 @@
+student@DESKTOP-1NUD89T:~/ansible_opdrachten/opdracht1$ ansible-playbook 03_multi_group.yml
+
+PLAY [Install and start Chrony] ************************************************************
+
+TASK [Gathering Facts] *********************************************************************
+[WARNING]: Platform linux on host webserver2 is using the discovered Python interpreter at
+/usr/bin/python3.12, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver2]
+[WARNING]: Platform linux on host webserver1 is using the discovered Python interpreter at
+/usr/bin/python3.12, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver1]
+
+TASK [Install Chrony] **********************************************************************
+changed: [webserver2]
+changed: [webserver1]
+
+TASK [Ensure Chrony is started and enabled on boot] ****************************************
+ok: [webserver1]
+ok: [webserver2]
+
+PLAY [Install and start curl] **************************************************************
+
+TASK [Gathering Facts] *********************************************************************
+[WARNING]: Platform linux on host databaseserver is using the discovered Python interpreter
+at /usr/bin/python3.12, but future installation of another Python interpreter could change
+the meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [databaseserver]
+
+TASK [Install curl] ************************************************************************
+ok: [databaseserver]
+
+PLAY RECAP *********************************************************************************
+databaseserver             : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver1                 : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver2                 : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

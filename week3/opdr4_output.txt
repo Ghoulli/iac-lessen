@@ -1,0 +1,103 @@
+Run 1:
+student@DESKTOP-1NUD89T:~/ansible_opdrachten/opdracht1$ ansible-playbook 04_multi_run.yml
+
+PLAY [Packages, users en files declaratief beheren] ***********************************************************************************************************************
+
+TASK [Gathering Facts] ****************************************************************************************************************************************************
+[WARNING]: Platform linux on host databaseserver is using the discovered Python interpreter at /usr/bin/python3.12, but future installation of another Python interpreter
+could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [databaseserver]
+[WARNING]: Platform linux on host webserver1 is using the discovered Python interpreter at /usr/bin/python3.12, but future installation of another Python interpreter
+could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver1]
+[WARNING]: Platform linux on host webserver2 is using the discovered Python interpreter at /usr/bin/python3.12, but future installation of another Python interpreter
+could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver2]
+
+TASK [Installeer groep-specifieke packages] *******************************************************************************************************************************
+changed: [webserver2]
+changed: [webserver1]
+changed: [databaseserver]
+
+TASK [Beheer lokale users uit lijst] **************************************************************************************************************************************
+changed: [webserver1] => (item=deploy)
+changed: [webserver2] => (item=deploy)
+changed: [databaseserver] => (item=deploy)
+changed: [webserver1] => (item=analyst)
+changed: [webserver2] => (item=analyst)
+changed: [databaseserver] => (item=analyst)
+ok: [webserver1] => (item=olduser)
+ok: [webserver2] => (item=olduser)
+ok: [databaseserver] => (item=olduser)
+
+TASK [Maak directories/bestanden met juiste rechten] **********************************************************************************************************************
+changed: [webserver1] => (item=/opt/tools)
+changed: [databaseserver] => (item=/opt/tools)
+changed: [webserver2] => (item=/opt/tools)
+changed: [databaseserver] => (item=/var/demo)
+changed: [webserver1] => (item=/var/demo)
+changed: [webserver2] => (item=/var/demo)
+changed: [databaseserver] => (item=/etc/motd.d)
+changed: [webserver2] => (item=/etc/motd.d)
+changed: [webserver1] => (item=/etc/motd.d)
+changed: [webserver1] => (item=/etc/motd.d/00-welcome)
+changed: [webserver2] => (item=/etc/motd.d/00-welcome)
+changed: [databaseserver] => (item=/etc/motd.d/00-welcome)
+
+PLAY RECAP ****************************************************************************************************************************************************************
+databaseserver             : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver1                 : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver2                 : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+Run 2:
+student@DESKTOP-1NUD89T:~/ansible_opdrachten/opdracht1$ ansible-playbook 04_multi_run.yml
+
+PLAY [Packages, users en files declaratief beheren] ***********************************************************************************************************************
+
+TASK [Gathering Facts] ****************************************************************************************************************************************************
+[WARNING]: Platform linux on host webserver1 is using the discovered Python interpreter at /usr/bin/python3.12, but future installation of another Python interpreter
+could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver1]
+[WARNING]: Platform linux on host webserver2 is using the discovered Python interpreter at /usr/bin/python3.12, but future installation of another Python interpreter
+could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver2]
+[WARNING]: Platform linux on host databaseserver is using the discovered Python interpreter at /usr/bin/python3.12, but future installation of another Python interpreter
+could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [databaseserver]
+
+TASK [Installeer groep-specifieke packages] *******************************************************************************************************************************
+ok: [databaseserver]
+ok: [webserver2]
+ok: [webserver1]
+
+TASK [Beheer lokale users uit lijst] **************************************************************************************************************************************
+ok: [webserver1] => (item=deploy)
+ok: [databaseserver] => (item=deploy)
+ok: [webserver2] => (item=deploy)
+ok: [databaseserver] => (item=analyst)
+ok: [webserver1] => (item=analyst)
+ok: [webserver2] => (item=analyst)
+ok: [databaseserver] => (item=olduser)
+ok: [webserver1] => (item=olduser)
+ok: [webserver2] => (item=olduser)
+
+TASK [Maak directories/bestanden met juiste rechten] **********************************************************************************************************************
+ok: [databaseserver] => (item=/opt/tools)
+ok: [webserver1] => (item=/opt/tools)
+ok: [webserver2] => (item=/opt/tools)
+ok: [webserver2] => (item=/var/demo)
+ok: [databaseserver] => (item=/var/demo)
+ok: [webserver1] => (item=/var/demo)
+ok: [webserver2] => (item=/etc/motd.d)
+ok: [databaseserver] => (item=/etc/motd.d)
+ok: [webserver1] => (item=/etc/motd.d)
+changed: [webserver2] => (item=/etc/motd.d/00-welcome)
+changed: [databaseserver] => (item=/etc/motd.d/00-welcome)
+changed: [webserver1] => (item=/etc/motd.d/00-welcome)
+
+PLAY RECAP ****************************************************************************************************************************************************************
+databaseserver             : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver1                 : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver2                 : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+MOTD mag altijd aangepast worden, daarom de changed.

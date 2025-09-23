@@ -1,0 +1,57 @@
+#########Run 1
+student@DESKTOP-1NUD89T:~/ansible_opdrachten/opdracht1$ ansible-playbook 02_packages_services.yml
+
+PLAY [Install and start Apache] ************************************************************
+
+TASK [Gathering Facts] *********************************************************************
+[WARNING]: Platform linux on host webserver1 is using the discovered Python interpreter at
+/usr/bin/python3.12, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver1]
+[WARNING]: Platform linux on host webserver2 is using the discovered Python interpreter at
+/usr/bin/python3.12, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver2]
+
+TASK [Install Apache] **********************************************************************
+changed: [webserver2]
+changed: [webserver1]
+
+TASK [Ensure Apache is started and enabled on boot] ****************************************
+ok: [webserver1]
+ok: [webserver2]
+
+PLAY RECAP *********************************************************************************
+webserver1                 : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver2                 : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+##########Run 2:
+student@DESKTOP-1NUD89T:~/ansible_opdrachten/opdracht1$ ansible-playbook 02_packages_services.yml
+
+PLAY [Install and start Apache] ************************************************************
+
+TASK [Gathering Facts] *********************************************************************
+[WARNING]: Platform linux on host webserver2 is using the discovered Python interpreter at
+/usr/bin/python3.12, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver2]
+[WARNING]: Platform linux on host webserver1 is using the discovered Python interpreter at
+/usr/bin/python3.12, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [webserver1]
+
+TASK [Install Apache] **********************************************************************
+ok: [webserver1]
+ok: [webserver2]
+
+TASK [Ensure Apache is started and enabled on boot] ****************************************
+ok: [webserver2]
+ok: [webserver1]
+
+PLAY RECAP *********************************************************************************
+webserver1                 : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+webserver2                 : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

@@ -1,0 +1,36 @@
+users:
+  - name: deploy
+    shell: /bin/bash
+    state: present
+  - name: analyst
+    shell: /bin/bash
+    state: present
+  - name: olduser
+    shell: /usr/sbin/nologin
+    state: absent   # om verschil creëren vs verwijderen te tonen
+
+files:
+  - path: /opt/tools
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+  - path: /var/demo
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: "0750"
+
+  # zorg dat de parent bestaat op distro’s zonder motd.d
+  - path: /etc/motd.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+  - path: /etc/motd.d/00-welcome
+    state: touch
+    owner: root
+    group: root
+    mode: "0644"
